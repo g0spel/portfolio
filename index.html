@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shin — Telegram Bot &amp; Mini App Developer</title>
+<meta name="description" content="I build Telegram bots & Mini Apps that businesses run on. Crypto tooling, shop bots, support desks, moderation and booking bots. Live demo: AlphaScope.">
+<style>
+  :root{
+    --bg:#0a1628; --bg2:#0d1d38; --card:#122544; --card2:#16305a;
+    --accent:#2dd4bf; --accent2:#38bdf8; --text:#e8eef7; --muted:#9db2cc;
+    --border:rgba(45,212,191,.25);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  /* Hero */
+  header{padding:84px 0 64px;text-align:center;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(45,212,191,.14),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg))}
+  .badge{display:inline-block;border:1px solid var(--border);color:var(--accent);border-radius:999px;padding:4px 14px;font-size:.85rem;letter-spacing:.04em;margin-bottom:22px}
+  h1{font-size:3.4rem;line-height:1.1;font-weight:800}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .role{margin-top:14px;font-size:1.25rem;color:var(--text);font-weight:600}
+  .tagline{margin:14px auto 0;max-width:620px;color:var(--muted);font-size:1.08rem}
+  .cta{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 26px;border-radius:10px;font-weight:700;font-size:1rem;transition:transform .15s ease,box-shadow .15s ease}
+  .btn:hover{text-decoration:none;transform:translateY(-2px)}
+  .btn-primary{background:linear-gradient(90deg,var(--accent),#14b8a6);color:#06281f;box-shadow:0 8px 24px rgba(45,212,191,.35)}
+  .btn-ghost{border:1px solid var(--border);color:var(--text);background:rgba(255,255,255,.03)}
+  /* Sections */
+  section{padding:64px 0}
+  h2{font-size:2rem;font-weight:800;margin-bottom:10px}
+  h2 .accent{color:var(--accent)}
+  .sub{color:var(--muted);max-width:700px;margin-bottom:34px}
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0 30px}
+  .gallery figure{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:14px;overflow:hidden}
+  .gallery img{width:100%;display:block;aspect-ratio:9/16;object-fit:cover;object-position:top}
+  .gallery figcaption{padding:10px 12px;font-size:.85rem;color:var(--muted);text-align:center}
+  .features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 28px;list-style:none}
+  .features li{padding-left:26px;position:relative;color:var(--muted)}
+  .features li::before{content:"▸";position:absolute;left:4px;color:var(--accent);font-weight:700}
+  .features li b{color:var(--text)}
+  /* Cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .card img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover;object-position:top}
+  .card .body{padding:18px}
+  .card h3{font-size:1.15rem;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.95rem}
+  /* Pricing */
+  .pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .tier{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:24px 20px}
+  .tier.hot{border-color:var(--accent);background:var(--card2)}
+  .tier h3{font-size:1.05rem;color:var(--accent);letter-spacing:.03em}
+  .tier .price{font-size:2rem;font-weight:800;margin:8px 0 12px}
+  .tier p{color:var(--muted);font-size:.92rem}
+  /* Why */
+  .why{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .why .item{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:20px}
+  .why h3{font-size:1.05rem;margin-bottom:6px}
+  .why p{color:var(--muted);font-size:.95rem}
+  /* Footer */
+  footer{border-top:1px solid rgba(255,255,255,.08);padding:44px 0 54px;text-align:center;background:var(--bg2)}
+  footer .links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0 22px}
+  footer p{color:var(--muted);font-size:.9rem}
+  @media (max-width:900px){
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .pricing{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:560px){
+    h1{font-size:2.4rem}
+    header{padding:60px 0 48px}
+    .cards,.why,.features{grid-template-columns:1fr}
+    .pricing{grid-template-columns:1fr}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="badge">Available for freelance projects · USDT / USDC · Escrow-safe</span>
+    <h1>Shin<span class="grad">.</span></h1>
+    <p class="role">Telegram Bot &amp; Mini App Developer | Crypto Tooling Specialist</p>
+    <p class="tagline">I build Telegram bots &amp; Mini Apps that businesses run on — production-ready, fully documented, and delivered with complete source code.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://t.me/superAlphaScope_bot" target="_blank" rel="noopener">🚀 Try my live demo</a>
+      <a class="btn btn-ghost" href="https://laborx.com/gigs/telegram-bot-amp-mini-app-developer-crypto-price-bots-shop-bots-support-bots-automation-129274" target="_blank" rel="noopener">Hire me on LaborX</a>
+    </div>
+  </div>
+</header>
+
+<section id="flagship">
+  <div class="wrap">
+    <h2>Flagship: <span class="accent">AlphaScope</span></h2>
+    <p class="sub">A one-screen crypto market radar, live on Telegram right now. Not a plain price checker — it combines spot and derivatives data, anomaly detection, whale tracking and charting into a single bot. Open it and try every feature before you order anything.</p>
+    <div class="gallery">
+      <figure><img src="assets/radar.png" alt="AlphaScope market dashboard"><figcaption>Market Radar — spot, funding, open interest, long/short, fear &amp; greed in one card</figcaption></figure>
+      <figure><img src="assets/chart.png" alt="AlphaScope K-line chart"><figcaption>Pro K-line charts with MA7/MA25, rendered as images</figcaption></figure>
+      <figure><img src="assets/briefing.png" alt="AlphaScope daily briefing"><figcaption>Daily Briefing — dashboard + top anomalies + biggest whale in one shareable card</figcaption></figure>
+      <figure><img src="assets/anomaly.png" alt="AlphaScope anomaly radar"><figcaption>Anomaly Radar — volume-backed movers, not a plain gainers list</figcaption></figure>
+    </div>
+    <ul class="features">
+      <li><b>Market dashboard:</b> spot prices + funding rate + open interest + long/short ratio + Fear &amp; Greed</li>
+      <li><b>Anomaly radar:</b> coins moving on real volume spikes, ranked and explained</li>
+      <li><b>Whale watch:</b> on-chain mega transfers with push alert subscriptions</li>
+      <li><b>Charts:</b> candlesticks with MA7/MA25 for any symbol you type</li>
+      <li><b>Portfolio checkup:</b> P/L, allocation and a pie chart for your holdings</li>
+      <li><b>Smart alerts:</b> tap-through wizard for price alerts, plus watchlists and gas/fees</li>
+    </ul>
+  </div>
+</section>
+
+<section id="suite" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>Business Bot <span class="accent">Suite</span></h2>
+    <p class="sub">Five ready-made systems I customize for your business — bots that run inside the chat your customers already use. No app installs, no new platforms to learn.</p>
+    <div class="cards">
+      <div class="card">
+        <img src="assets/showcase-novamart.png" alt="NovaMart shop bot">
+        <div class="body"><h3>🛍️ NovaMart — Shop Bot</h3><p>Catalog with categories, cart, promo codes, order tracking timeline and an admin panel.</p></div>
+      </div>
+      <div class="card">
+        <img src="assets/showcase-swiftdesk.png" alt="SwiftDesk support bot">
+        <div class="body"><h3>🎧 SwiftDesk — Support Desk</h3><p>FAQ instant answers, ticket intake with tracking numbers, two-way admin replies, satisfaction ratings.</p></div>
+      </div>
+      <div class="card">
+        <img src="assets/showcase-aegisgate.png" alt="AegisGate moderation bot">
+        <div class="body"><h3>🛡️ AegisGate — Group Guardian</h3><p>Join verification quiz, banned-word filter, warning system, activity leaderboard and group health stats.</p></div>
+      </div>
+      <div class="card">
+        <img src="assets/showcase-slotwise.png" alt="SlotWise booking bot">
+        <div class="body"><h3>📅 SlotWise — Booking Bot</h3><p>Services, a 7-day calendar and time slots with double-booking protection, reminders and customer ratings.</p></div>
+      </div>
+      <div class="card">
+        <img src="assets/showcase-novanest.png" alt="NovaNest Mini App storefront">
+        <div class="body"><h3>📱 NovaNest — Mini App Storefront</h3><p>A shop that lives inside Telegram: product grid, search &amp; filters, cart drawer, in-Telegram checkout flow.</p></div>
+      </div>
+      <div class="card">
+        <div class="body" style="display:flex;flex-direction:column;justify-content:center;height:100%">
+          <h3>⚙️ Custom Builds</h3>
+          <p>Automation, scheduled posts, Google Sheets / API integrations, notifications, trading tools — if it runs on Telegram or crypto data, I can build it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Services &amp; <span class="accent">Pricing</span></h2>
+    <p class="sub">Fixed prices, quoted in USD and settled in USDT / USDC via platform escrow. Every build includes full source code with comments, a step-by-step deployment guide, and 7 days of free bug fixes.</p>
+    <div class="pricing">
+      <div class="tier">
+        <h3>BASIC</h3>
+        <div class="price">$50</div>
+        <p>One ready-made system with your branding &amp; content, plus a deploy guide. Crypto bot version: up to 3 commands with an inline menu.</p>
+      </div>
+      <div class="tier hot">
+        <h3>STANDARD</h3>
+        <div class="price">$120</div>
+        <p>One system + custom flows and one external integration (Sheets, CRM, payment link, or an exchange/API data source).</p>
+      </div>
+      <div class="tier">
+        <h3>PREMIUM</h3>
+        <div class="price">$300</div>
+        <p>Two systems or deep customization, multiple integrations, admin panel and priority support.</p>
+      </div>
+      <div class="tier">
+        <h3>COMPLEX</h3>
+        <div class="price">from $650</div>
+        <p>Support desks, shops with payments, trading tools and other custom builds — quoted per scope before we start.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>Why <span class="accent">Me</span></h2>
+    <p class="sub">You are not buying screenshots — the flagship bot above is live, and you can test it right now.</p>
+    <div class="why">
+      <div class="item"><h3>📦 Full source code, no lock-in</h3><p>Clean, commented Python (aiogram 3) source is yours, with a deployment guide so any developer can maintain it.</p></div>
+      <div class="item"><h3>🔒 Escrow-safe payments</h3><p>Milestones run through LaborX escrow in USDT / USDC. Funds are released only when you accept the delivery.</p></div>
+      <div class="item"><h3>🛠️ 7-day bug-fix window</h3><p>Every delivery includes 7 days of free bug fixes, and monthly maintenance plans are available after that.</p></div>
+      <div class="item"><h3>🌐 Multilingual versions</h3><p>All products ship in clean English by default. Full UI localization — 中文, Русский, Español and more — available on request.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2 style="font-size:1.5rem">Let&rsquo;s build your bot</h2>
+    <div class="links">
+      <a class="btn btn-primary" href="https://t.me/superAlphaScope_bot" target="_blank" rel="noopener">Try AlphaScope live</a>
+      <a class="btn btn-ghost" href="https://laborx.com/gigs/telegram-bot-amp-mini-app-developer-crypto-price-bots-shop-bots-support-bots-automation-129274" target="_blank" rel="noopener">Gig: Crypto &amp; Custom Bots</a>
+      <a class="btn btn-ghost" href="https://laborx.com/gigs/telegram-bots-for-business-shop-bot-support-desk-group-moderation-booking-bot-129275" target="_blank" rel="noopener">Gig: Bots for Business</a>
+    </div>
+    <p>Shin — Telegram Bot &amp; Mini App Developer · Payment in USDT / USDC · English UI by default, multilingual on request</p>
+  </div>
+</footer>
+
+</body>
+</html>
